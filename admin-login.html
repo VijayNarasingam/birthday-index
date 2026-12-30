@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin login — The Birthday Index</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <main class="login-wrap">
+    <section class="login-card">
+      <p class="admin-eyebrow">The Birthday Index</p>
+      <h1>Admin login</h1>
+      <p class="login-hint">Enter the admin password to see lookup data.</p>
+      <form id="loginForm" novalidate autocomplete="off">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <button class="admin-btn admin-btn-primary" type="submit" id="loginBtn">Sign in</button>
+      </form>
+    </section>
+  </main>
+  <script src="admin-login.js"></script>
+</body>
+</html>

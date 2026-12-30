@@ -1,0 +1,1183 @@
+/* ==========================================================================
+   The Birthday Index — styles
+   Design: a library card-catalog desk. Deep library green, cream index card,
+   typewriter ink, rubber-stamp red. Self-hosted fonts.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-italic-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Library desk (dark) */
+  --desk: #0c2f25;
+  --desk-deep: #08211a;
+  --cream: #f6efde;
+  --cream-dim: rgba(246, 239, 222, 0.78);
+  --gold: #f2c879;
+
+  /* Index card (light) */
+  --card: #f5edda;
+  --card-hi: #f8f2e4;
+  --card-edge: #d8cbae;
+  --card-edge-deep: #c9bb9b;
+  --ink: #26221b;
+  --ink-soft: #5a5244;
+  --ink-placeholder: rgba(38, 34, 27, 0.70);
+  --field: #ece2cb;
+  --field-edge: #c8ba9b;
+  --field-bottom: #3a3226;
+  --rule-blue: #a9b8cc;
+
+  /* Accents */
+  --stamp: #b3302a;
+  --stamp-dark: #8d221d;
+  --green-ink: #1d6b4c;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-type: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --font-ui: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-card: 12px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --grain-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.08 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-desk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(1100px 720px at 8% -10%, rgba(50, 130, 100, 0.55) 0%, rgba(50, 130, 100, 0) 62%),
+    radial-gradient(900px 620px at 106% 110%, rgba(30, 92, 72, 0.6) 0%, rgba(30, 92, 72, 0) 62%),
+    linear-gradient(165deg, #0e382c 0%, #0a2a21 55%, #082119 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@supports (overflow: clip) {
+  html, body {
+    overflow-x: clip;
+  }
+}
+
+/* paper grain over the desk */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--grain-desk);
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--gold);
+  color: #1d1a14;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Page frame
+   -------------------------------------------------------------------------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 26px clamp(18px, 4vw, 46px) 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: 0.005em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.38));
+}
+
+/* --------------------------------------------------------------------------
+   Hero: intro copy + card catalog
+   -------------------------------------------------------------------------- */
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+  padding: clamp(34px, 5.5vh, 68px) 0 clamp(26px, 4vh, 44px);
+}
+
+.intro {
+  max-width: 600px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 2.4vh, 24px);
+  font-weight: 700;
+  font-size: 0.73rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow-line {
+  width: 30px;
+  height: 1.5px;
+  flex: none;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+h1 {
+  margin: 0 0 clamp(18px, 2.8vh, 28px) -0.045em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 5.85rem);
+  line-height: 0.97;
+  letter-spacing: -0.026em;
+  color: var(--cream);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+h1 em {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--gold);
+  padding-right: 0.08em;
+}
+
+.lede {
+  max-width: 44ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.07rem);
+  font-weight: 500;
+  line-height: 1.68;
+  color: var(--cream-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Card stack
+   -------------------------------------------------------------------------- */
+
+.desk {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  max-width: 512px;
+  padding: 8px 25px 28px 10px;
+  margin-top: 14px;
+}
+
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  inset: 8px 25px 28px 10px;
+  border-radius: var(--radius-card);
+  pointer-events: none;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.32);
+}
+
+.stack::before {
+  z-index: 1;
+  background: linear-gradient(180deg, #e3d7bc, #d6c8aa);
+  transform: rotate(2deg) translate(2px, 2px);
+}
+
+.stack::after {
+  z-index: 0;
+  background: linear-gradient(180deg, #cfc2a2, #bcad8a);
+  transform: rotate(-1.5deg) translate(-2px, 1px);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 428px;
+  padding: 25px 34px 32px;
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  background-color: var(--card);
+  background-image:
+    var(--grain-card),
+    linear-gradient(180deg, var(--card-hi) 0%, #f3ead4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(120, 100, 60, 0.18),
+    0 26px 48px -16px rgba(0, 0, 0, 0.6),
+    0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-brand {
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.card-meta {
+  margin-top: 4px;
+  font-family: var(--font-type);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.card-lock {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(38, 34, 27, 0.55);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card.is-stamped .card-lock {
+  opacity: 0;
+  transform: scale(0.8) rotate(-10deg);
+}
+
+.card-lock svg {
+  width: 17px;
+  height: 17px;
+}
+
+.card-rule {
+  flex: none;
+  height: 5px;
+  margin: 14px 0 21px;
+  border-top: 3px solid var(--stamp);
+  border-bottom: 1px solid rgba(38, 34, 27, 0.45);
+}
+
+/* views (form / result) */
+.card-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#lookupForm {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 1.76rem);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  font-optical-sizing: auto;
+}
+
+.card-title:focus {
+  outline: none;
+}
+
+.card-hint {
+  margin-top: 7px;
+  font-family: var(--font-type);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Form fields
+   -------------------------------------------------------------------------- */
+
+.fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 21px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field label {
+  margin-bottom: 7px;
+  font-weight: 700;
+  font-size: 0.69rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+.field-day {
+  flex: 0 0 104px;
+}
+
+.field-month {
+  flex: 1 1 auto;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 62px;
+  border: 1.5px solid var(--field-edge);
+  border-bottom: 2.5px solid var(--field-bottom);
+  border-radius: 8px 8px 4px 4px;
+  background-color: var(--field);
+  color: var(--ink);
+  font-family: var(--font-type);
+  font-weight: 700;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.field input {
+  padding: 0 6px;
+  font-size: 2rem;
+  line-height: 1;
+  text-align: center;
+  caret-color: var(--stamp);
+}
+
+.field input::placeholder {
+  color: var(--ink-placeholder);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 44px 0 15px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326221B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 17px;
+}
+
+.field select[data-empty="true"] {
+  color: var(--ink-placeholder);
+  font-weight: 400;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--stamp);
+  background-color: #f3ead6;
+  box-shadow: 0 0 0 3px rgba(179, 48, 42, 0.24);
+}
+
+.field.is-invalid label {
+  color: var(--stamp);
+}
+
+.field.is-invalid input,
+.field.is-invalid select {
+  border-color: var(--stamp);
+  background-color: #f6e3da;
+}
+
+/* error slot keeps its height so the button never jumps */
+.error-slot {
+  min-height: 54px;
+  padding-top: 12px;
+}
+
+.form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.42;
+  color: var(--stamp);
+}
+
+.form-error svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn-primary {
+  background-color: var(--stamp);
+  color: #fdf8ec;
+  box-shadow: 0 2px 0 var(--stamp-dark), 0 10px 18px -10px rgba(179, 48, 42, 0.7);
+}
+
+.btn-primary:hover {
+  background-color: var(--stamp-dark);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--stamp-dark), 0 4px 8px -6px rgba(179, 48, 42, 0.5);
+}
+
+#submitBtn {
+  width: 100%;
+  padding: 0 26px;
+}
+
+.card button:focus-visible,
+.card a:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: rgba(38, 34, 27, 0.5);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  background-color: rgba(38, 34, 27, 0.06);
+  border-color: var(--ink);
+}
+
+.btn-outline:active {
+  transform: translateY(2px);
+}
+
+.btn-outline .icon-check {
+  display: none;
+}
+
+.btn-outline.is-copied {
+  border-color: var(--green-ink);
+  color: var(--green-ink);
+  background-color: rgba(29, 107, 76, 0.08);
+}
+
+.btn-outline.is-copied .icon-copy {
+  display: none;
+}
+
+.btn-outline.is-copied .icon-check {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Result view
+   -------------------------------------------------------------------------- */
+
+.result-kicker {
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.71rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--green-ink);
+}
+
+#resultView .card-title {
+  margin-bottom: 19px;
+}
+
+.result-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  font-size: 0.69rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ig-mark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.handle {
+  margin: 0 0 17px;
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: clamp(1.32rem, 6.3vw, 2.32rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.rule-blue {
+  height: 1.5px;
+  margin-bottom: 18px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--rule-blue), rgba(169, 184, 204, 0.2));
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-actions .btn-primary {
+  flex: 1 1 195px;
+}
+
+/* the punched hole at the foot of a real index card */
+.punch {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 62%, #0b2c22 55%, #06170f 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Rubber stamp
+   -------------------------------------------------------------------------- */
+
+.stamp {
+  position: absolute;
+  top: -22px;
+  right: -18px;
+  z-index: 5;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  color: var(--green-ink);
+  text-align: center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: rotate(-9deg);
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.stamp.is-error {
+  color: var(--stamp);
+  top: -35px;
+  right: -30px;
+  width: 144px;
+  height: 144px;
+  gap: 1px;
+}
+
+.stamp.is-visible {
+  opacity: 0.93;
+  animation: stamp-slam 0.36s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.stamp-top {
+  font-weight: 700;
+  font-size: 0.47rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.stamp-main {
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+/* success stamp: a single casual "ok vaaa" instead of the formal mark */
+.stamp.is-ok .stamp-main {
+  font-size: clamp(1.04rem, 0.92rem + 0.5vw, 1.24rem);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-transform: lowercase;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.stamp-bottom {
+  font-weight: 700;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* error stamp: three short lines in sentence case, no label around them */
+.stamp.is-error .stamp-top,
+.stamp.is-error .stamp-main,
+.stamp.is-error .stamp-bottom {
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.008em;
+  text-transform: none;
+  line-height: 1.24;
+  white-space: nowrap;
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg) scale(2.15);
+  }
+  55% {
+    opacity: 0.93;
+  }
+  100% {
+    opacity: 0.93;
+    transform: rotate(-9deg) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+@keyframes thud {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes view-out {
+  to {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card.is-shaking {
+  animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.card.is-thud {
+  animation: thud 0.24s ease-out both;
+}
+
+.card-view.is-leaving {
+  animation: view-out 0.14s ease-in both;
+}
+
+.card-view.is-entering {
+  animation: view-in 0.3s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar {
+    animation: rise 0.6s var(--ease-out) both;
+  }
+  .intro > :nth-child(1) { animation: rise 0.7s var(--ease-out) 0.06s both; }
+  .intro > :nth-child(2) { animation: rise 0.7s var(--ease-out) 0.15s both; }
+  .intro > :nth-child(3) { animation: rise 0.7s var(--ease-out) 0.24s both; }
+  .stack {
+    animation: rise 0.85s var(--ease-out) 0.2s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-top: 36px;
+  }
+
+  .intro {
+    max-width: 640px;
+  }
+
+  h1 {
+    font-size: clamp(2.9rem, 10.5vw, 5rem);
+  }
+
+  .lede {
+    max-width: 52ch;
+  }
+
+  .desk {
+    justify-content: center;
+  }
+
+  .stack {
+    max-width: 524px;
+    margin: 14px auto 0;
+    padding: 14px 26px 28px 10px;
+  }
+
+  .stack::before,
+  .stack::after {
+    inset: 14px 26px 28px 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 17px 16px 22px;
+  }
+
+  .brand {
+    gap: 9px;
+    font-size: 1.02rem;
+  }
+
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .hero {
+    gap: 26px;
+    padding-top: 30px;
+  }
+
+  h1 {
+    font-size: clamp(2.7rem, 13.4vw, 3.9rem);
+  }
+
+  .lede {
+    font-size: 0.98rem;
+    line-height: 1.64;
+  }
+
+  .stack {
+    margin-top: 12px;
+    padding: 12px 22px 24px 8px;
+  }
+
+  .stack::before,
+  .stack::after {
+    inset: 12px 22px 24px 8px;
+    border-radius: 11px;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 21px 20px 30px;
+    border-radius: 11px;
+  }
+
+  .card-brand {
+    font-size: 0.78rem;
+  }
+
+  .card-meta {
+    font-size: 0.76rem;
+  }
+
+  .card-lock {
+    width: 34px;
+    height: 34px;
+  }
+
+  .card-rule {
+    margin: 12px 0 17px;
+  }
+
+  .card-hint {
+    font-size: 0.86rem;
+  }
+
+  .fields {
+    gap: 10px;
+    margin-top: 17px;
+  }
+
+  .field-day {
+    flex-basis: 88px;
+  }
+
+  .field input,
+  .field select {
+    height: 58px;
+  }
+
+  .field input {
+    font-size: 1.8rem;
+  }
+
+  .field select {
+    padding: 0 38px 0 12px;
+    font-size: 1.16rem;
+    background-position: right 11px center;
+    background-size: 15px;
+  }
+
+  .error-slot {
+    min-height: 56px;
+    padding-top: 11px;
+  }
+
+  .form-error {
+    font-size: 0.83rem;
+  }
+
+  .btn {
+    height: 52px;
+    padding: 0 16px;
+    font-size: 0.92rem;
+  }
+
+  .stamp {
+    top: -18px;
+    right: -10px;
+    width: 104px;
+    height: 104px;
+  }
+
+  .stamp-main {
+    font-size: 0.88rem;
+  }
+
+  .stamp-top {
+    font-size: 0.43rem;
+  }
+
+  .stamp-bottom {
+    font-size: 0.51rem;
+  }
+
+  .stamp.is-error {
+    top: -28px;
+    right: -20px;
+    width: 124px;
+    height: 124px;
+  }
+
+  .stamp.is-error .stamp-top,
+  .stamp.is-error .stamp-main,
+  .stamp.is-error .stamp-bottom {
+    font-size: 0.56rem;
+  }
+
+  .result-kicker {
+    margin-bottom: 8px;
+  }
+
+  #resultView .card-title {
+    margin-bottom: 16px;
+  }
+
+  .handle {
+    margin-bottom: 15px;
+  }
+
+  .rule-blue {
+    margin-bottom: 16px;
+  }
+
+  .result-actions .btn-primary,
+  .result-actions .btn-outline {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    gap: 7px;
+    font-size: 0.95rem;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 0.64rem;
+    letter-spacing: 0.15em;
+  }
+
+  .eyebrow-line {
+    width: 22px;
+  }
+
+  .card-brand {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .card-meta {
+    font-size: 0.68rem;
+    transition: opacity 0.2s ease;
+  }
+
+  /* at this width the stamp sits over the meta line, so tuck the meta away */
+  .card.is-stamped .card-meta {
+    opacity: 0;
+  }
+
+  .stamp {
+    top: -20px;
+    right: -14px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .stack {
+    padding-right: 18px;
+  }
+
+  .stack::before,
+  .stack::after {
+    inset: 12px 18px 24px 8px;
+  }
+
+  .card {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .field select {
+    padding-left: 10px;
+    font-size: 1.08rem;
+  }
+}

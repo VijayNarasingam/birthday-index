@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — The Birthday Index</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-page">
+    <header class="admin-topbar">
+      <div>
+        <p class="admin-eyebrow">The Birthday Index</p>
+        <h1>Lookup admin</h1>
+      </div>
+      <div class="topbar-actions">
+        <a class="admin-btn" href="/">Open site</a>
+        <button class="admin-btn" type="button" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <article class="stat-card">
+        <p class="stat-label">Total lookups</p>
+        <p class="stat-value" id="statTotal">–</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Found</p>
+        <p class="stat-value stat-ok" id="statFound">–</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Not found</p>
+        <p class="stat-value stat-bad" id="statNotFound">–</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Today</p>
+        <p class="stat-value" id="statToday">–</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="chartTitle">
+      <div class="panel-head">
+        <h2 id="chartTitle">Top looked-up dates</h2>
+        <p class="panel-note">Most looked-up day and month, all time.</p>
+      </div>
+      <div class="bars" id="topDatesChart">
+        <p class="empty">No data yet.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="listTitle">
+      <div class="panel-head">
+        <h2 id="listTitle">All lookups</h2>
+        <p class="panel-note" id="listCount"></p>
+      </div>
+
+      <form class="filters" id="filterForm">
+        <div class="filter-field">
+          <label for="filterDay">Day</label>
+          <input id="filterDay" type="text" inputmode="numeric" maxlength="2" placeholder="Any" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="filterMonth">Month</label>
+          <select id="filterMonth">
+            <option value="">Any</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterFound">Result</label>
+          <select id="filterFound">
+            <option value="">Any</option>
+            <option value="yes">Found</option>
+            <option value="no">Not found</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterSort">Sort</label>
+          <select id="filterSort">
+            <option value="newest">Recent first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="date">By date</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="admin-btn admin-btn-primary" type="submit">Apply</button>
+          <button class="admin-btn" type="button" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <p class="list-error" id="listError" role="alert" hidden></p>
+
+      <div class="table-wrap">
+        <table class="lookup-table" id="lookupTable">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Date</th>
+              <th scope="col">Result</th>
+              <th scope="col">Time</th>
+              <th scope="col">Source</th>
+              <th scope="col">Session</th>
+            </tr>
+          </thead>
+          <tbody id="lookupBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyList" hidden>No lookups match these filters.</p>
+
+      <div class="pager">
+        <button class="admin-btn" type="button" id="prevBtn">Previous</button>
+        <span class="pager-info" id="pageInfo"></span>
+        <button class="admin-btn" type="button" id="nextBtn">Next</button>
+      </div>
+    </section>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

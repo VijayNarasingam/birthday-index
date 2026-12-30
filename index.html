@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Birthday Index — Date podu. ID edukku.</title>
+  <meta name="description" content="Type a birthday (day and month) like a password, and unlock the Instagram ID filed under that date.">
+  <meta name="theme-color" content="#0C2F25">
+  <meta property="og:title" content="The Birthday Index">
+  <meta property="og:description" content="Date podu. ID edukku. Type a birthday and unlock the Instagram handle filed under it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <g transform="rotate(-6 16 16)">
+            <rect x="3" y="4" width="26" height="24" rx="4" fill="#F5EDDA"/>
+            <rect x="7" y="8.5" width="18" height="2.6" rx="0.8" fill="#B3302A"/>
+            <rect x="7" y="14.2" width="13" height="1.9" rx="0.95" fill="#26221B"/>
+            <rect x="7" y="18.4" width="17" height="1.9" rx="0.95" fill="#26221B" opacity="0.55"/>
+            <rect x="7" y="22.6" width="9" height="1.9" rx="0.95" fill="#26221B" opacity="0.55"/>
+          </g>
+        </svg>
+        <span>The Birthday Index</span>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>A birthday password vault</p>
+        <h1 id="pageTitle">Date podu.<br><em>ID edukku.</em></h1>
+        <p class="lede">Yena chocolate vangi veichi irukinga — ready veichikonga, naa vanthu collect pannikaran.</p>
+      </section>
+
+      <section class="desk" aria-label="Birthday lookup">
+        <div class="stack" id="stack">
+          <article class="card" id="card" aria-labelledby="cardTitle">
+            <header class="card-top">
+              <div>
+                <p class="card-brand">Birthday Index</p>
+                <p class="card-meta">Catalog card · Birthdays</p>
+              </div>
+              <span class="card-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><circle cx="12" cy="15.6" r="1.25" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </header>
+            <div class="card-rule" aria-hidden="true"></div>
+
+            <div class="card-view" id="formView">
+              <form id="lookupForm" novalidate autocomplete="off">
+                <h2 class="card-title" id="cardTitle">Type the birthday.</h2>
+                <p class="card-hint">That's the password — no year needed.</p>
+
+                <div class="fields">
+                  <div class="field field-day">
+                    <label for="dayInput">Day</label>
+                    <input id="dayInput" name="day" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="formError">
+                  </div>
+                  <div class="field field-month">
+                    <label for="monthInput">Month</label>
+                    <div class="select-wrap">
+                      <select id="monthInput" name="month" aria-describedby="formError" data-empty="true">
+                        <option value="" selected disabled>Select</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="error-slot">
+                  <p class="form-error" id="formError" role="alert" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2"/><circle cx="12" cy="16.4" r="1.05" fill="currentColor" stroke="none"/></svg>
+                    <span id="formErrorText"></span>
+                  </p>
+                </div>
+
+                <button class="btn btn-primary" id="submitBtn" type="button">
+                  <span>Unlock the ID</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="card-view" id="resultView" hidden>
+              <p class="result-kicker" id="resultKicker">Found · 17 October</p>
+              <h2 class="card-title" id="resultTitle" tabindex="-1">The handle is yours.</h2>
+
+              <p class="result-label">
+                <svg class="ig-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#F9CE34"/>
+                      <stop offset="0.5" stop-color="#EE2A7B"/>
+                      <stop offset="1" stop-color="#6228D7"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="1.5" y="1.5" width="21" height="21" rx="6.2" fill="url(#igGrad)"/>
+                  <rect x="6.1" y="6.1" width="11.8" height="11.8" rx="3.6" fill="none" stroke="#F8F2E4" stroke-width="1.9"/>
+                  <circle cx="12" cy="12" r="2.8" fill="none" stroke="#F8F2E4" stroke-width="1.9"/>
+                  <circle cx="16.1" cy="7.9" r="1.05" fill="#F8F2E4"/>
+                </svg>
+                Instagram handle
+              </p>
+              <p class="handle" id="handleText">@_iniii._</p>
+
+              <div class="rule-blue" aria-hidden="true"></div>
+
+              <div class="result-actions">
+                <a class="btn btn-primary" id="openLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+                  <span>Open Instagram</span><span class="sr-only"> (opens in a new tab)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+                </a>
+                <button class="btn btn-outline" id="copyBtn" type="button">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.6 4.6L19 7.4"/></svg>
+                  <span id="copyLabel">Copy ID</span>
+                </button>
+              </div>
+            </div>
+
+            <span class="punch" aria-hidden="true"></span>
+
+            <div class="stamp is-ok" id="stamp" aria-hidden="true">
+              <span class="stamp-top" id="stampTop"></span>
+              <span class="stamp-main" id="stampMain">ok vaaa</span>
+              <span class="stamp-bottom" id="stampBottom"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
+
+  <script src="data.js"></script>
+  <script src="lookup.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
