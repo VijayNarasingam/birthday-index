@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin-page.js": {
+      "includeFiles": "{admin.html,admin-login.html}"
+    }
+  },
+  "rewrites": [
+    { "source": "/admin", "destination": "/api/admin-page" },
+    { "source": "/admin/", "destination": "/api/admin-page" },
+    { "source": "/admin.html", "destination": "/api/admin-page" },
+    { "source": "/admin-login.html", "destination": "/api/admin-page" }
+  ]
+}

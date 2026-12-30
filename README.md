@@ -17,8 +17,13 @@ A tiny birthday password vault. Type a day and month — if that birthday is fil
 | `app.js` | Form handling, stamp animation, copy button, sends each lookup to the API |
 | `lookup.js` | Pure date validation + lookup logic (browser, Node, and server) |
 | `data.js` | **Generated** from the Excel sheet — don't edit by hand |
-| `server.js` | Node HTTP server: static site + lookup API + admin API + admin pages |
-| `db.js` | Postgres pool and table setup (Neon) |
+| `server.js` | Local Node HTTP server: static site + API + admin pages |
+| `lib/app.js` | Shared API + admin page logic (used by `server.js` and `api/`) |
+| `lib/db.js` | Postgres pool and table setup (Neon) |
+| `api/[...path].js` | Vercel serverless function for all `/api/*` routes |
+| `api/admin-page.js` | Vercel serverless function for `/admin` |
+| `vercel.json` | Vercel rewrites for `/admin` and function file includes |
+| `.vercelignore` | Files not uploaded to Vercel (server.js, scripts, tests, .env) |
 | `admin-login.html`, `admin-login.js` | Admin login page (shown at `/admin` without a session) |
 | `admin.html`, `admin.js`, `admin.css` | Admin dashboard (lookups table, filters, sort, top-dates chart) |
 | `scripts/build_index.py` | Reads `date_month_id.xlsx` → writes `data.js` |
@@ -98,6 +103,15 @@ Rules in the Excel:
 - Only the **day + month** from the Date column are used. The year is ignored on purpose.
 - `29 February` is valid (no year involved). `31 April`, `30 February` and similar are rejected before lookup.
 - The script stops with the row number if it finds a duplicate day+month, a Month name that disagrees with the Date, or an ID that isn't a valid Instagram username (letters, numbers, periods, underscores; max 30).
+
+## Deploy (Vercel)
+
+The API runs as Vercel functions in `api/`. Static files are served as-is. Set these Production environment variables in the Vercel project:
+
+- `DATABASE_URL` — Neon connection string for the `birthday-index` project
+- `ADMIN_PASSWORD` — admin password for `/admin`
+
+Do not deploy `.env`; it is ignored and not committed.
 
 ## Tests
 
