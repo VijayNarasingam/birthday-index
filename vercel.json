@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "framework": null,
   "functions": {
     "api/[...path].js": {
       "includeFiles": "{data.js,admin.html,admin-login.html}"
