@@ -2,17 +2,34 @@
   "version": 2,
   "framework": null,
   "functions": {
-    "api/[...path].js": {
+    "api/lookup.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/login.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/logout.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/lookups.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/stats.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/session.js": {
       "includeFiles": "{data.js,admin.html,admin-login.html}"
     },
     "api/admin-page.js": {
       "includeFiles": "{admin.html,admin-login.html}"
     }
   },
+  "redirects": [
+    { "source": "/admin.html", "destination": "/admin", "permanent": false },
+    { "source": "/admin-login.html", "destination": "/admin", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/admin", "destination": "/api/admin-page" },
-    { "source": "/admin/", "destination": "/api/admin-page" },
-    { "source": "/admin.html", "destination": "/api/admin-page" },
-    { "source": "/admin-login.html", "destination": "/api/admin-page" }
+    { "source": "/admin/", "destination": "/api/admin-page" }
   ]
 }

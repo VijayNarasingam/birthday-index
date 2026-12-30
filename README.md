@@ -20,7 +20,7 @@ A tiny birthday password vault. Type a day and month — if that birthday is fil
 | `server.js` | Local Node HTTP server: static site + API + admin pages |
 | `lib/app.js` | Shared API + admin page logic (used by `server.js` and `api/`) |
 | `lib/db.js` | Postgres pool and table setup (Neon) |
-| `api/[...path].js` | Vercel serverless function for all `/api/*` routes |
+| `api/lookup.js`, `api/admin/*.js` | Vercel serverless functions for `/api/*` routes |
 | `api/admin-page.js` | Vercel serverless function for `/admin` |
 | `vercel.json` | Vercel rewrites for `/admin` and function file includes |
 | `.vercelignore` | Files not uploaded to Vercel (server.js, scripts, tests, .env) |
