@@ -36,6 +36,9 @@ let serverProcess;
 let pool;
 let startMaxId = 0;
 let adminCookie = "";
+const TEST_SESSION = "11111111-2222-4333-8444-555555555555";
+const testCookie = "bi_sid=" + TEST_SESSION;
+let baseline = { total: 0, found: 0, not_found: 0 };
 
 function sleep(ms) {
   return new Promise(function (resolve) { setTimeout(resolve, ms); });
@@ -125,37 +128,40 @@ test("admin login with a wrong password fails", async function () {
 });
 
 test("public lookup endpoint saves valid lookups and rejects invalid input", async function () {
+  const before = await pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE found)::int AS found, COUNT(*) FILTER (WHERE NOT found)::int AS not_found FROM lookups");
+  baseline = before.rows[0];
+
   const found = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: JSON.stringify({ day: 17, month: 10 }),
   });
   assert.equal(found.status, 204);
 
   const notFound = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: JSON.stringify({ day: 14, month: 2 }),
   });
   assert.equal(notFound.status, 204);
 
   const invalid = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: JSON.stringify({ day: 31, month: 4 }),
   });
   assert.equal(invalid.status, 400);
 
   const badMonth = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: JSON.stringify({ day: 5, month: 13 }),
   });
   assert.equal(badMonth.status, 400);
 
   const badJson = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: "{bad",
   });
   assert.equal(badJson.status, 400);
@@ -163,7 +169,7 @@ test("public lookup endpoint saves valid lookups and rejects invalid input", asy
   /* Server decides found from its own index, not from the client body. */
   const spoof = await fetch(BASE + "/api/lookup", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
     body: JSON.stringify({ day: 14, month: 2, found: true }),
   });
   assert.equal(spoof.status, 204);
@@ -191,27 +197,28 @@ test("admin login works and the admin API shows the saved lookups", async functi
   });
   assert.equal(listRes.status, 200);
   const list = await listRes.json();
-  assert.equal(list.total, 2, "saved 17 Oct, 14 Feb and spoofed 14 Feb; filter day/month finds the 2 on 14 Feb");
-  assert.ok(list.rows.every(function (row) { return row.day === 14 && row.month === 2; }));
-  assert.ok(list.rows.every(function (row) { return row.found === false; }), "spoofed found:true must still store false");
-  assert.ok(list.rows[0].looked_up_at);
-  assert.ok(list.rows[0].session_id);
+  const testRows = list.rows.filter(function (row) { return row.session_id === TEST_SESSION; });
+  assert.equal(testRows.length, 2, "saved 14 Feb twice (plain + spoofed found:true)");
+  assert.ok(testRows.every(function (row) { return row.day === 14 && row.month === 2; }));
+  assert.ok(testRows.every(function (row) { return row.found === false; }), "spoofed found:true must still store false");
+  assert.ok(testRows[0].looked_up_at);
 
-  const foundList = await fetch(BASE + "/api/admin/lookups?found=yes", { headers: { Cookie: adminCookie } });
+  const foundList = await fetch(BASE + "/api/admin/lookups?day=17&month=10&found=yes", { headers: { Cookie: adminCookie } });
   const foundData = await foundList.json();
-  assert.equal(foundData.total, 1);
-  assert.equal(foundData.rows[0].day, 17);
-  assert.equal(foundData.rows[0].month, 10);
-  assert.equal(foundData.rows[0].found, true);
+  const foundRows = foundData.rows.filter(function (row) { return row.session_id === TEST_SESSION; });
+  assert.equal(foundRows.length, 1);
+  assert.equal(foundRows[0].day, 17);
+  assert.equal(foundRows[0].month, 10);
+  assert.equal(foundRows[0].found, true);
 
   const statsRes = await fetch(BASE + "/api/admin/stats", { headers: { Cookie: adminCookie } });
   assert.equal(statsRes.status, 200);
   const stats = await statsRes.json();
-  assert.equal(stats.summary.total, 3);
-  assert.equal(stats.summary.found, 1);
-  assert.equal(stats.summary.not_found, 2);
-  assert.equal(stats.topDates[0].label, "14 February");
-  assert.equal(stats.topDates[0].count, 2);
+  assert.equal(stats.summary.total, baseline.total + 3);
+  assert.equal(stats.summary.found, baseline.found + 1);
+  assert.equal(stats.summary.not_found, baseline.not_found + 2);
+  const topFeb = stats.topDates.find(function (item) { return item.label === "14 February"; });
+  assert.ok(topFeb && topFeb.count >= 2);
 });
 
 test("tampered admin cookie is rejected", async function () {
