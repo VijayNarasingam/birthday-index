@@ -7,6 +7,7 @@
   ];
 
   var state = { day: "", month: "", found: "", sort: "newest", offset: 0, limit: 25, total: 0 };
+  var fbState = { answer: "", offset: 0, limit: 25, total: 0, loaded: false };
 
   function byId(id) {
     return document.getElementById(id);
@@ -176,6 +177,112 @@
       if (error.message !== "Unauthorized") showListError(error.message);
     });
   }
+
+  /* -------------------------------------------------------------- feedback */
+
+  function renderFeedback(data) {
+    var s = data.summary || {};
+    byId("fbTotal").textContent = s.total || 0;
+    byId("fbLike").textContent = s.like_count || 0;
+    byId("fbDislike").textContent = s.dislike_count || 0;
+    byId("fbAvg").textContent = s.avg_meter || 0;
+
+    var rows = data.rows || [];
+    var body = byId("feedbackBody");
+    body.textContent = "";
+    byId("fbEmpty").hidden = rows.length !== 0;
+    byId("feedbackTable").hidden = rows.length === 0;
+
+    rows.forEach(function (item) {
+      var tr = document.createElement("tr");
+      var cells = [
+        { label: "#", text: String(item.id), mono: true },
+        { label: "Answer", badge: item.answer === "like" ? "Like" : "Dislike", yes: item.answer === "like" },
+        { label: "Meter", text: String(item.meter) + " / 100", mono: true },
+        { label: "Reason", text: item.reason && item.reason.trim() ? item.reason : "—", className: "reason-cell" },
+        { label: "Time", text: formatTime(item.created_at), mono: true },
+      ];
+      cells.forEach(function (cell) {
+        var td = document.createElement("td");
+        td.setAttribute("data-label", cell.label);
+        if (cell.mono) td.classList.add("mono");
+        if (cell.className) td.classList.add(cell.className);
+        if (cell.badge) {
+          var badge = document.createElement("span");
+          badge.className = "badge " + (cell.yes ? "badge-yes" : "badge-no");
+          badge.textContent = cell.badge;
+          td.appendChild(badge);
+        } else {
+          td.textContent = cell.text;
+        }
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+
+  function loadFeedback() {
+    var params = new URLSearchParams();
+    if (fbState.answer) params.set("answer", fbState.answer);
+    params.set("limit", String(fbState.limit));
+    params.set("offset", String(fbState.offset));
+    return requestJson("/api/admin/feedback?" + params.toString()).then(function (data) {
+      fbState.total = data.total || 0;
+      renderFeedback(data);
+      byId("fbPageInfo").textContent = fbState.total === 0 ? "0 of 0" : (fbState.offset + 1) + "–" + Math.min(fbState.offset + fbState.limit, fbState.total) + " of " + fbState.total;
+      byId("fbPrevBtn").disabled = fbState.offset <= 0;
+      byId("fbNextBtn").disabled = fbState.offset + fbState.limit >= fbState.total;
+      fbState.loaded = true;
+    });
+  }
+
+  function refreshFeedback() {
+    byId("fbError").hidden = true;
+    return loadFeedback().catch(function (error) {
+      if (error.message !== "Unauthorized") {
+        byId("fbError").textContent = error.message;
+        byId("fbError").hidden = false;
+      }
+    });
+  }
+
+  function switchTab(name) {
+    var showFeedback = name === "feedback";
+    byId("tabLookups").hidden = showFeedback;
+    byId("tabFeedback").hidden = !showFeedback;
+    byId("tabBtnLookups").classList.toggle("is-active", !showFeedback);
+    byId("tabBtnFeedback").classList.toggle("is-active", showFeedback);
+    byId("tabBtnLookups").setAttribute("aria-selected", String(!showFeedback));
+    byId("tabBtnFeedback").setAttribute("aria-selected", String(showFeedback));
+    if (showFeedback) refreshFeedback();
+  }
+
+  byId("tabBtnLookups").addEventListener("click", function () { switchTab("lookups"); });
+  byId("tabBtnFeedback").addEventListener("click", function () { switchTab("feedback"); });
+
+  byId("feedbackFilterForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    fbState.answer = byId("fbFilterAnswer").value;
+    fbState.offset = 0;
+    refreshFeedback();
+  });
+
+  byId("fbResetBtn").addEventListener("click", function () {
+    byId("feedbackFilterForm").reset();
+    fbState.answer = "";
+    fbState.offset = 0;
+    refreshFeedback();
+  });
+
+  byId("fbPrevBtn").addEventListener("click", function () {
+    fbState.offset = Math.max(0, fbState.offset - fbState.limit);
+    refreshFeedback();
+  });
+
+  byId("fbNextBtn").addEventListener("click", function () {
+    fbState.offset += fbState.limit;
+    refreshFeedback();
+  });
 
   /* ----------------------------------------------------------------- events */
 

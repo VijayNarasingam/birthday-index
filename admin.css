@@ -74,6 +74,51 @@ select {
   margin-bottom: 6px;
 }
 
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.admin-tab {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(246, 239, 222, 0.35);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-tab:hover {
+  background-color: rgba(246, 239, 222, 0.1);
+}
+
+.admin-tab.is-active {
+  background-color: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.admin-tab:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.feedback-stats {
+  margin-bottom: 18px;
+}
+
+.reason-cell {
+  min-width: 180px;
+  max-width: 360px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .admin-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -518,6 +563,18 @@ select:focus-visible {
     padding: 8px 10px;
     margin-bottom: 10px;
     background: var(--card-hi);
+  }
+
+  .lookup-table td.reason-cell {
+    display: block;
+    min-width: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  .lookup-table td.reason-cell::before {
+    display: block;
+    margin-bottom: 4px;
   }
 
   .lookup-table td {

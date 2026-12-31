@@ -35,6 +35,7 @@ const BASE = "http://127.0.0.1:" + PORT;
 let serverProcess;
 let pool;
 let startMaxId = 0;
+let startMaxFbId = 0;
 let adminCookie = "";
 const TEST_SESSION = "11111111-2222-4333-8444-555555555555";
 const testCookie = "bi_sid=" + TEST_SESSION;
@@ -62,6 +63,9 @@ test.before(async function () {
   await pool.query("CREATE TABLE IF NOT EXISTS lookups (id BIGSERIAL PRIMARY KEY, day SMALLINT NOT NULL, month SMALLINT NOT NULL, found BOOLEAN NOT NULL, looked_up_at TIMESTAMPTZ NOT NULL DEFAULT now(), source TEXT NOT NULL DEFAULT 'web', session_id TEXT)");
   const maxRow = await pool.query("SELECT COALESCE(MAX(id), 0)::bigint AS max FROM lookups");
   startMaxId = Number(maxRow.rows[0].max);
+  await pool.query("CREATE TABLE IF NOT EXISTS feedback (id BIGSERIAL PRIMARY KEY, answer TEXT NOT NULL CHECK (answer IN ('like', 'dislike')), meter SMALLINT NOT NULL CHECK (meter BETWEEN 0 AND 100), reason TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), session_id TEXT)");
+  const maxFb = await pool.query("SELECT COALESCE(MAX(id), 0)::bigint AS max FROM feedback");
+  startMaxFbId = Number(maxFb.rows[0].max);
 
   serverProcess = spawn(process.execPath, ["server.js"], {
     cwd: ROOT,
@@ -80,6 +84,7 @@ test.before(async function () {
 test.after(async function () {
   if (pool) {
     await pool.query("DELETE FROM lookups WHERE id > $1", [startMaxId]);
+    await pool.query("DELETE FROM feedback WHERE id > $1", [startMaxFbId]);
     await pool.end();
   }
   if (serverProcess) {
@@ -106,6 +111,8 @@ test("admin API rejects requests without a session", async function () {
   assert.equal(stats.status, 401);
   const session = await fetch(BASE + "/api/admin/session");
   assert.equal(session.status, 401);
+  const feedback = await fetch(BASE + "/api/admin/feedback");
+  assert.equal(feedback.status, 401);
 });
 
 test("admin page shows login form (not the dashboard) without a session", async function () {
@@ -219,6 +226,60 @@ test("admin login works and the admin API shows the saved lookups", async functi
   assert.equal(stats.summary.not_found, baseline.not_found + 2);
   const topFeb = stats.topDates.find(function (item) { return item.label === "14 February"; });
   assert.ok(topFeb && topFeb.count >= 2);
+});
+
+test("public feedback endpoint saves feedback and admin API lists it", async function () {
+  const before = await pool.query("SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE answer = 'like')::int AS like_count, COUNT(*) FILTER (WHERE answer = 'dislike')::int AS dislike_count FROM feedback");
+  const base = before.rows[0];
+
+  const like = await fetch(BASE + "/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
+    body: JSON.stringify({ answer: "like", meter: 90, reason: "Kind and funny" }),
+  });
+  assert.equal(like.status, 201);
+
+  const dislike = await fetch(BASE + "/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
+    body: JSON.stringify({ answer: "dislike", meter: 10, reason: "" }),
+  });
+  assert.equal(dislike.status, 201);
+
+  const badAnswer = await fetch(BASE + "/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
+    body: JSON.stringify({ answer: "maybe", meter: 50, reason: "" }),
+  });
+  assert.equal(badAnswer.status, 400);
+
+  const badMeter = await fetch(BASE + "/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Cookie: testCookie },
+    body: JSON.stringify({ answer: "like", meter: 150, reason: "" }),
+  });
+  assert.equal(badMeter.status, 400);
+
+  const allRes = await fetch(BASE + "/api/admin/feedback?limit=100", { headers: { Cookie: adminCookie } });
+  assert.equal(allRes.status, 200);
+  const all = await allRes.json();
+  assert.equal(all.summary.total, base.total + 2);
+  assert.equal(all.summary.like_count, base.like_count + 1);
+  assert.equal(all.summary.dislike_count, base.dislike_count + 1);
+  const mine = all.rows.filter(function (row) { return row.session_id === TEST_SESSION; });
+  assert.equal(mine.length, 2);
+  const liked = mine.find(function (row) { return row.answer === "like"; });
+  assert.equal(liked.meter, 90);
+  assert.equal(liked.reason, "Kind and funny");
+  assert.ok(liked.created_at);
+  const disliked = mine.find(function (row) { return row.answer === "dislike"; });
+  assert.equal(disliked.meter, 10);
+  assert.equal(disliked.reason, "");
+
+  const likeRes = await fetch(BASE + "/api/admin/feedback?answer=like&limit=100", { headers: { Cookie: adminCookie } });
+  const likeData = await likeRes.json();
+  assert.ok(likeData.rows.every(function (row) { return row.answer === "like"; }));
+  assert.ok(likeData.rows.some(function (row) { return row.session_id === TEST_SESSION && row.reason === "Kind and funny"; }));
 });
 
 test("tampered admin cookie is rejected", async function () {

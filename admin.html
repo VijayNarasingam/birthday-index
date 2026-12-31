@@ -21,6 +21,12 @@
       </div>
     </header>
 
+    <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+      <button class="admin-tab is-active" id="tabBtnLookups" type="button" role="tab" aria-selected="true" aria-controls="tabLookups">Lookups</button>
+      <button class="admin-tab" id="tabBtnFeedback" type="button" role="tab" aria-selected="false" aria-controls="tabFeedback">Feedback</button>
+    </nav>
+
+    <div id="tabLookups" role="tabpanel" aria-labelledby="tabBtnLookups">
     <section class="stats" aria-label="Summary">
       <article class="stat-card">
         <p class="stat-label">Total lookups</p>
@@ -124,6 +130,72 @@
         <button class="admin-btn" type="button" id="prevBtn">Previous</button>
         <span class="pager-info" id="pageInfo"></span>
         <button class="admin-btn" type="button" id="nextBtn">Next</button>
+      </div>
+    </section>
+    </div>
+
+    <section class="panel" id="tabFeedback" role="tabpanel" aria-labelledby="tabBtnFeedback" hidden>
+      <div class="panel-head">
+        <h2 id="feedbackTitle">Feedback</h2>
+        <p class="panel-note">Answers from the mystery box. Private to admin.</p>
+      </div>
+
+      <div class="stats feedback-stats" aria-label="Feedback summary">
+        <article class="stat-card">
+          <p class="stat-label">Total</p>
+          <p class="stat-value" id="fbTotal">–</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Like</p>
+          <p class="stat-value stat-ok" id="fbLike">–</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Dislike</p>
+          <p class="stat-value stat-bad" id="fbDislike">–</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Average meter</p>
+          <p class="stat-value" id="fbAvg">–</p>
+        </article>
+      </div>
+
+      <form class="filters" id="feedbackFilterForm">
+        <div class="filter-field">
+          <label for="fbFilterAnswer">Answer</label>
+          <select id="fbFilterAnswer">
+            <option value="">All</option>
+            <option value="like">Like</option>
+            <option value="dislike">Dislike</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="admin-btn admin-btn-primary" type="submit">Apply</button>
+          <button class="admin-btn" type="button" id="fbResetBtn">Reset</button>
+        </div>
+      </form>
+
+      <p class="list-error" id="fbError" role="alert" hidden></p>
+
+      <div class="table-wrap">
+        <table class="lookup-table" id="feedbackTable">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Answer</th>
+              <th scope="col">Meter</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Time</th>
+            </tr>
+          </thead>
+          <tbody id="feedbackBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="fbEmpty" hidden>No feedback yet.</p>
+
+      <div class="pager">
+        <button class="admin-btn" type="button" id="fbPrevBtn">Previous</button>
+        <span class="pager-info" id="fbPageInfo"></span>
+        <button class="admin-btn" type="button" id="fbNextBtn">Next</button>
       </div>
     </section>
   </div>

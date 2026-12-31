@@ -1217,6 +1217,73 @@ body.modal-open {
   color: var(--ink);
 }
 
+.reason-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--card-edge);
+}
+
+.reason-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.reason-input {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--field-edge);
+  border-radius: 8px;
+  background-color: var(--field);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.reason-input::placeholder {
+  color: var(--ink-placeholder);
+}
+
+.reason-input:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.reason-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.reason-actions .btn {
+  height: 44px;
+  padding: 0 22px;
+}
+
+.reason-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.reason-done {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed rgba(29, 107, 76, 0.4);
+  border-radius: 8px;
+  background-color: rgba(29, 107, 76, 0.1);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--green-ink);
+}
+
 @media (max-width: 480px) {
   .modal {
     padding: 28px 18px 22px;

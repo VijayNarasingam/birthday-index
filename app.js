@@ -46,6 +46,12 @@
     meterValue: byId("meterValue"),
     revealBtn: byId("revealBtn"),
     meterResult: byId("meterResult"),
+    reasonBox: byId("reasonBox"),
+    reasonLabel: byId("reasonLabel"),
+    reasonInput: byId("reasonInput"),
+    reasonActions: byId("reasonActions"),
+    reasonSubmit: byId("reasonSubmit"),
+    reasonDone: byId("reasonDone"),
     openLink: byId("openLink"),
     copyBtn: byId("copyBtn"),
     copyLabel: byId("copyLabel"),
@@ -69,6 +75,8 @@
   var REVEAL_ID = "_.chxndrika.03";
   var modalMode = "like";
   var returnFocus = null;
+  var feedbackSubmitted = false;
+  var feedbackSending = false;
 
   var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function prefersReducedMotion() {
@@ -328,10 +336,34 @@
     el.meter.dataset.level = value <= 33 ? "low" : value <= 66 ? "mid" : "high";
   }
 
+  function resetReasonBox() {
+    if (!el.reasonBox) return;
+    el.reasonBox.hidden = true;
+    el.reasonDone.hidden = true;
+    el.reasonInput.hidden = false;
+    el.reasonInput.disabled = false;
+    el.reasonActions.hidden = false;
+    el.reasonSubmit.disabled = false;
+    el.reasonSubmit.textContent = "Send";
+  }
+
+  function showReasonBox() {
+    if (!el.reasonBox) return;
+    el.reasonBox.hidden = false;
+    el.reasonLabel.textContent = modalMode === "like" ? "எதனால் பிடிக்கும்?" : "எதனால் பிடிக்காது?";
+    if (feedbackSubmitted) {
+      el.reasonInput.hidden = true;
+      el.reasonActions.hidden = true;
+      el.reasonDone.textContent = "Thanks! Sent.";
+      el.reasonDone.hidden = false;
+    }
+  }
+
   function resetMeter() {
     el.meterRange.value = "50";
     el.meterResult.hidden = true;
     el.meterResult.textContent = "";
+    resetReasonBox();
     updateMeter();
   }
 
@@ -356,10 +388,14 @@
     if (!el.modal) return;
     returnFocus = document.activeElement;
     modalMode = "like";
+    feedbackSubmitted = false;
+    feedbackSending = false;
     el.stepAsk.hidden = false;
     el.stepMeter.hidden = true;
     el.meterResult.hidden = true;
     el.meterResult.textContent = "";
+    el.reasonInput.value = "";
+    resetReasonBox();
     el.modal.hidden = false;
     document.body.classList.add("modal-open");
     el.yesBtn.focus();
@@ -418,12 +454,60 @@
         el.meterResult.hidden = true;
         el.meterResult.textContent = "";
       }
+      if (el.reasonBox && !el.reasonBox.hidden) el.reasonBox.hidden = true;
     });
   }
   if (el.revealBtn) {
     el.revealBtn.addEventListener("click", function () {
       el.meterResult.textContent = meterText(Number(el.meterRange.value));
       el.meterResult.hidden = false;
+      if (!feedbackSubmitted) {
+        el.reasonInput.value = "";
+        el.reasonInput.hidden = false;
+        el.reasonInput.disabled = false;
+        el.reasonActions.hidden = false;
+        el.reasonSubmit.disabled = false;
+        el.reasonSubmit.textContent = "Send";
+        el.reasonDone.hidden = true;
+      }
+      showReasonBox();
+    });
+  }
+  if (el.reasonSubmit) {
+    el.reasonSubmit.addEventListener("click", function () {
+      if (feedbackSubmitted || feedbackSending) return;
+      feedbackSending = true;
+      el.reasonSubmit.disabled = true;
+      el.reasonSubmit.textContent = "Sending…";
+      var payload = {
+        answer: modalMode === "like" ? "like" : "dislike",
+        meter: Number(el.meterRange.value),
+        reason: el.reasonInput.value.trim(),
+      };
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(payload),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Failed");
+          feedbackSending = false;
+          feedbackSubmitted = true;
+          el.reasonInput.disabled = true;
+          el.reasonSubmit.disabled = true;
+          el.reasonSubmit.textContent = "Sent";
+          el.reasonDone.textContent = "Thanks! Sent.";
+          el.reasonDone.hidden = false;
+          setLive("Feedback sent. Thank you!");
+        })
+        .catch(function () {
+          feedbackSending = false;
+          el.reasonSubmit.disabled = false;
+          el.reasonSubmit.textContent = "Send";
+          el.reasonDone.textContent = "Could not send. Please try again.";
+          el.reasonDone.hidden = false;
+        });
     });
   }
 

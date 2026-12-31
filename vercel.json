@@ -5,6 +5,12 @@
     "api/lookup.js": {
       "includeFiles": "{data.js,admin.html,admin-login.html}"
     },
+    "api/feedback.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
+    "api/admin/feedback.js": {
+      "includeFiles": "{data.js,admin.html,admin-login.html}"
+    },
     "api/admin/login.js": {
       "includeFiles": "{data.js,admin.html,admin-login.html}"
     },
