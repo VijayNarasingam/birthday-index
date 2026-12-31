@@ -46,7 +46,7 @@
   function lookup(entries, rawDay, rawMonth) {
     const day = parseDay(rawDay);
     if (day === null) {
-      return { status: "error", code: "invalid-day", message: "Enter a day between 1 and 31." };
+      return { status: "error", code: "invalid-day", message: "Enter a date between 1 and 31." };
     }
     const month = parseMonth(rawMonth);
     if (month === null) {
@@ -56,7 +56,7 @@
       return {
         status: "error",
         code: "invalid-date",
-        message: describeDate(day, month) + " isn't a real date. Check the day and month.",
+        message: describeDate(day, month) + " isn't a real date. Check the date and month.",
       };
     }
     const list = Array.isArray(entries) ? entries : [];
