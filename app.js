@@ -28,6 +28,7 @@
     resultKicker: byId("resultKicker"),
     resultTitle: byId("resultTitle"),
     handle: byId("handleText"),
+    handleReveal: byId("handleReveal"),
     openLink: byId("openLink"),
     copyBtn: byId("copyBtn"),
     copyLabel: byId("copyLabel"),
@@ -46,6 +47,8 @@
   var currentHandle = "";
   var copyTimer = null;
   var swapping = false;
+  var revealTimers = [];
+  var REVEAL_ID = "_.chxndrika.03";
 
   var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function prefersReducedMotion() {
@@ -173,6 +176,7 @@
       el.resultView.hidden = false;
       restartAnimation(el.resultView, "is-entering");
       playCardAnimation("is-thud");
+      playHandleReveal(handle);
       slamStamp(true);
       el.resultTitle.focus({ preventScroll: true });
       setLive("Unlocked. @" + handle + " is filed under " + result.label + ".");
@@ -188,6 +192,67 @@
     el.formView.classList.remove("is-entering");
     el.formView.classList.add("is-leaving");
     window.setTimeout(finish, 140);
+  }
+
+  /* ------------------------------------------------- handle reveal (decor) */
+
+  /* Small design-only animation under the handle: c_a_d_i -> chandrika.
+     It runs once when the result appears and only for this handle. */
+  function clearHandleReveal() {
+    revealTimers.forEach(function (id) {
+      window.clearTimeout(id);
+    });
+    revealTimers = [];
+  }
+
+  function playHandleReveal(handle) {
+    clearHandleReveal();
+    var node = el.handleReveal;
+    if (!node) return;
+    if (handle !== REVEAL_ID) {
+      node.hidden = true;
+      node.textContent = "";
+      return;
+    }
+
+    var word = "chandrika";
+    var visible = { 0: true, 2: true, 4: true, 6: true }; /* c, a, d, i */
+    node.textContent = "";
+    node.hidden = false;
+
+    var spans = [];
+    for (var i = 0; i < word.length; i += 1) {
+      var span = document.createElement("span");
+      span.className = "hr-ch";
+      if (visible[i]) {
+        span.textContent = word.charAt(i);
+        span.classList.add("is-shown");
+      } else {
+        span.textContent = "_";
+        span.classList.add("is-gap");
+        if (i >= 7) span.classList.add("is-tail");
+        spans.push(span);
+      }
+      node.appendChild(span);
+    }
+
+    if (prefersReducedMotion()) {
+      node.textContent = word;
+      return;
+    }
+
+    /* reveal the hidden letters one by one after a short hold */
+    var hiddenPositions = [1, 3, 5, 7, 8];
+    hiddenPositions.forEach(function (pos, order) {
+      var timer = window.setTimeout(function () {
+        var target = node.children[pos];
+        if (!target) return;
+        target.textContent = word.charAt(pos);
+        target.classList.remove("is-gap", "is-tail");
+        target.classList.add("is-shown");
+      }, 620 + order * 150);
+      revealTimers.push(timer);
+    });
   }
 
   /* --------------------------------------------------------------- copy */

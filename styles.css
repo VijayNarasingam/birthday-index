@@ -695,6 +695,52 @@ h1 em {
   -webkit-user-select: all;
 }
 
+/* small decorative word reveal under the handle (design only) */
+.handle-reveal {
+  margin: -12px 0 14px;
+  font-family: var(--font-type);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  color: var(--green-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.handle-reveal .hr-ch {
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+}
+
+.handle-reveal .hr-ch.is-gap {
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
+.handle-reveal .hr-ch.is-tail {
+  visibility: hidden;
+}
+
+.handle-reveal .hr-ch.is-shown {
+  visibility: visible;
+  opacity: 1;
+  color: var(--green-ink);
+  animation: hr-pop 0.34s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@keyframes hr-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .rule-blue {
   height: 1.5px;
   margin-bottom: 18px;

@@ -32,6 +32,7 @@ const EXPECTED = [
   [1, 9, "annm_riya_"],
   [9, 1, "annm_riya_"],
   [7, 8, "abiithaa_"],
+  [3, 10, "_.chxndrika.03"],
 ];
 
 let passed = 0;
@@ -45,8 +46,8 @@ function test(name, fn) {
   }
 }
 
-test("data.js contains exactly the 15 rows from the Excel sheet", () => {
-  assert.equal(entries.length, 15);
+test("data.js contains exactly the 16 rows from the Excel sheet", () => {
+  assert.equal(entries.length, 16);
 });
 
 test("every Excel row resolves to its Instagram ID", () => {
@@ -159,4 +160,4 @@ if (failures.length > 0) {
   console.error(`\n${passed} passed, ${failures.length} failed`);
   process.exit(1);
 }
-console.log(`All ${passed} lookup tests passed (15 birthdays checked).`);
+console.log(`All ${passed} lookup tests passed (16 birthdays checked).`);

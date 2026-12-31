@@ -17,5 +17,6 @@ window.BIRTHDAY_INDEX = [
   { day: 23, month: 7, id: "nas_xth_23" },
   { day: 7, month: 8, id: "abiithaa_" },
   { day: 1, month: 9, id: "annm_riya_" },
+  { day: 3, month: 10, id: "_.chxndrika.03" },
   { day: 17, month: 10, id: "_iniii._" },
 ];
