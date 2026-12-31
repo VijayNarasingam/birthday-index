@@ -250,7 +250,7 @@
         target.textContent = word.charAt(pos);
         target.classList.remove("is-gap", "is-tail");
         target.classList.add("is-shown");
-      }, 620 + order * 150);
+      }, 1000 + order * 400);
       revealTimers.push(timer);
     });
   }
