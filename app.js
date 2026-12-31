@@ -29,6 +29,23 @@
     resultTitle: byId("resultTitle"),
     handle: byId("handleText"),
     handleReveal: byId("handleReveal"),
+    mysteryBox: byId("mysteryBox"),
+    giftBox: byId("giftBox"),
+    modal: byId("mysteryModal"),
+    dialog: byId("mysteryDialog"),
+    modalClose: byId("modalClose"),
+    stepAsk: byId("stepAsk"),
+    stepMeter: byId("stepMeter"),
+    yesBtn: byId("yesBtn"),
+    noBtn: byId("noBtn"),
+    meterKicker: byId("meterKicker"),
+    meterQuestion: byId("meterQuestion"),
+    meter: byId("meter"),
+    meterFill: byId("meterFill"),
+    meterRange: byId("meterRange"),
+    meterValue: byId("meterValue"),
+    revealBtn: byId("revealBtn"),
+    meterResult: byId("meterResult"),
     openLink: byId("openLink"),
     copyBtn: byId("copyBtn"),
     copyLabel: byId("copyLabel"),
@@ -48,7 +65,10 @@
   var copyTimer = null;
   var swapping = false;
   var revealTimers = [];
+  var mysteryTimer = null;
   var REVEAL_ID = "_.chxndrika.03";
+  var modalMode = "like";
+  var returnFocus = null;
 
   var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function prefersReducedMotion() {
@@ -203,6 +223,24 @@
       window.clearTimeout(id);
     });
     revealTimers = [];
+    if (mysteryTimer) {
+      window.clearTimeout(mysteryTimer);
+      mysteryTimer = null;
+    }
+    resetMystery();
+  }
+
+  function resetMystery() {
+    if (!el.mysteryBox) return;
+    el.mysteryBox.classList.remove("is-visible");
+    el.mysteryBox.hidden = true;
+  }
+
+  function showMystery() {
+    if (!el.mysteryBox) return;
+    el.mysteryBox.hidden = false;
+    void el.mysteryBox.offsetWidth;
+    el.mysteryBox.classList.add("is-visible");
   }
 
   function playHandleReveal(handle) {
@@ -238,6 +276,7 @@
 
     if (prefersReducedMotion()) {
       node.textContent = word;
+      showMystery();
       return;
     }
 
@@ -252,6 +291,139 @@
         target.classList.add("is-shown");
       }, 1000 + order * 400);
       revealTimers.push(timer);
+    });
+
+    /* the mystery box appears only after the full word is revealed */
+    mysteryTimer = window.setTimeout(function () {
+      mysteryTimer = null;
+      showMystery();
+    }, 3050);
+  }
+
+  /* ---------------------------------------------------- mystery box modal */
+
+  function meterText(value) {
+    if (modalMode === "like") {
+      if (value >= 100) return "Full marks! 100 out of 100 for Vijay.";
+      if (value >= 80) return "Almost full marks! Vijay is lucky.";
+      if (value >= 60) return "Big like! That is a strong score.";
+      if (value >= 40) return "Nice! Vijay is on your good list.";
+      if (value >= 20) return "A small like. It still counts!";
+      return "Just a tiny bit? We will take it!";
+    }
+    if (value >= 100) return "Full 100? You two are rivals!";
+    if (value > 80) return "Almost full! Careful now.";
+    if (value > 60) return "That is a lot of not liking!";
+    if (value > 40) return "Half and half. Interesting!";
+    if (value > 20) return "A little not-like. Fair enough.";
+    if (value > 0) return "Just a tiny bit. Easy to forgive.";
+    return "Zero? Then you like him after all.";
+  }
+
+  function updateMeter() {
+    if (!el.meterRange || !el.meterFill) return;
+    var value = Number(el.meterRange.value);
+    el.meterFill.style.width = value + "%";
+    el.meterValue.textContent = value + " / 100";
+    el.meter.dataset.level = value <= 33 ? "low" : value <= 66 ? "mid" : "high";
+  }
+
+  function resetMeter() {
+    el.meterRange.value = "50";
+    el.meterResult.hidden = true;
+    el.meterResult.textContent = "";
+    updateMeter();
+  }
+
+  function chooseAnswer(mode) {
+    modalMode = mode;
+    el.stepAsk.hidden = true;
+    el.stepMeter.hidden = false;
+    if (mode === "like") {
+      el.meterKicker.textContent = "Yes";
+      el.meterQuestion.textContent = "How much do you like him?";
+      el.meterRange.setAttribute("aria-label", "How much do you like him");
+    } else {
+      el.meterKicker.textContent = "No";
+      el.meterQuestion.textContent = "How much do you not like him?";
+      el.meterRange.setAttribute("aria-label", "How much do you not like him");
+    }
+    resetMeter();
+    el.meterRange.focus();
+  }
+
+  function openModal() {
+    if (!el.modal) return;
+    returnFocus = document.activeElement;
+    modalMode = "like";
+    el.stepAsk.hidden = false;
+    el.stepMeter.hidden = true;
+    el.meterResult.hidden = true;
+    el.meterResult.textContent = "";
+    el.modal.hidden = false;
+    document.body.classList.add("modal-open");
+    el.yesBtn.focus();
+  }
+
+  function closeModal() {
+    if (!el.modal || el.modal.hidden) return;
+    el.modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (returnFocus && typeof returnFocus.focus === "function") returnFocus.focus();
+    returnFocus = null;
+  }
+
+  function trapModalFocus(event) {
+    if (event.key !== "Tab" || !el.dialog) return;
+    var nodes = el.dialog.querySelectorAll("button, input, [href], select, textarea, [tabindex]:not([tabindex='-1'])");
+    var list = [];
+    for (var i = 0; i < nodes.length; i += 1) {
+      var node = nodes[i];
+      var hiddenParent = node.closest("[hidden]");
+      if (!hiddenParent && node.offsetParent !== null) list.push(node);
+    }
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (el.giftBox) {
+    el.giftBox.addEventListener("click", openModal);
+  }
+  if (el.modalClose) el.modalClose.addEventListener("click", closeModal);
+  if (el.modal) {
+    el.modal.addEventListener("click", function (event) {
+      if (event.target === el.modal) closeModal();
+    });
+  }
+  if (el.dialog) {
+    el.dialog.addEventListener("keydown", trapModalFocus);
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeModal();
+  });
+  if (el.yesBtn) el.yesBtn.addEventListener("click", function () { chooseAnswer("like"); });
+  if (el.noBtn) el.noBtn.addEventListener("click", function () { chooseAnswer("dislike"); });
+  if (el.meterRange) {
+    el.meterRange.addEventListener("input", function () {
+      updateMeter();
+      if (!el.meterResult.hidden) {
+        el.meterResult.hidden = true;
+        el.meterResult.textContent = "";
+      }
+    });
+  }
+  if (el.revealBtn) {
+    el.revealBtn.addEventListener("click", function () {
+      el.meterResult.textContent = meterText(Number(el.meterRange.value));
+      el.meterResult.hidden = false;
     });
   }
 

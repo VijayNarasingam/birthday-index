@@ -121,6 +121,21 @@
               <p class="handle" id="handleText">@_iniii._</p>
               <p class="handle-reveal" id="handleReveal" aria-hidden="true" hidden></p>
 
+              <div class="mystery" id="mysteryBox" hidden>
+                <p class="mystery-text">Yena chocolate vangi veichi irukinga — ready veichikonga, naa vanthu collect pannikaran.</p>
+                <button class="gift" id="giftBox" type="button" aria-haspopup="dialog" aria-label="Open the mystery box">
+                  <span class="gift-glow" aria-hidden="true"></span>
+                  <svg class="gift-mark" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+                    <rect x="6" y="24" width="52" height="9" rx="2.5" fill="#b3302a"/>
+                    <rect x="10" y="33" width="44" height="19" rx="2.5" fill="#8d221d"/>
+                    <rect x="28.5" y="24" width="7" height="28" fill="#f2c879"/>
+                    <path d="M32 24c-3-8-12-10-14-5-1.5 4 8 6 14 5Zm0 0c3-8 12-10 14-5 1.5 4-8 6-14 5Z" fill="#f2c879"/>
+                    <path d="M17 33v19M47 33v19" stroke="#6c1713" stroke-width="1.4" opacity="0.5"/>
+                  </svg>
+                  <span class="gift-hint">Tap the mystery box</span>
+                </button>
+              </div>
+
               <div class="rule-blue" aria-hidden="true"></div>
 
               <div class="result-actions">
@@ -147,6 +162,36 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="modal-backdrop" id="mysteryModal" hidden>
+    <div class="modal" id="mysteryDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close mystery box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="modal-step" id="stepAsk">
+        <p class="modal-kicker">Mystery box</p>
+        <h2 class="modal-title" id="modalTitle">Do you like Vijay?</h2>
+        <div class="modal-choices">
+          <button class="btn btn-primary" id="yesBtn" type="button">Yes</button>
+          <button class="btn btn-outline" id="noBtn" type="button">No</button>
+        </div>
+      </div>
+
+      <div class="modal-step" id="stepMeter" hidden>
+        <p class="modal-kicker" id="meterKicker">Yes</p>
+        <h2 class="modal-title" id="meterQuestion">How much do you like him?</h2>
+        <div class="meter" id="meter" aria-hidden="true">
+          <span class="meter-fill" id="meterFill"></span>
+        </div>
+        <label class="sr-only" for="meterRange" id="meterLabel">Meter value</label>
+        <input class="meter-range" id="meterRange" type="range" min="0" max="100" step="1" value="50">
+        <p class="meter-value" id="meterValue">50 / 100</p>
+        <button class="btn btn-primary modal-reveal" id="revealBtn" type="button">Reveal</button>
+        <p class="meter-result" id="meterResult" role="status" hidden></p>
+      </div>
+    </div>
   </div>
 
   <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
