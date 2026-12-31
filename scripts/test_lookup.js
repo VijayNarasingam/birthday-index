@@ -17,22 +17,27 @@ const { lookup, parseDay, parseMonth, MONTHS } = require(path.join(root, "lookup
 
 // Every row from date_month_id.xlsx: [day, month, instagram id]
 const EXPECTED = [
-  [17, 10, "_iniii._"],
-  [21, 5, "whos.lizz_2105"],
-  [5, 3, "swetha._.0503"],
-  [3, 5, "swetha._.0503"],
-  [15, 5, "yuva_1505"],
-  [29, 2, "jus.annn._"],
-  [27, 3, "rowdy_baby__0327"],
-  [13, 7, "anu_rathika_05"],
-  [6, 5, "mamu_seervi_"],
-  [5, 6, "mamu_seervi_"],
-  [23, 7, "nas_xth_23"],
-  [19, 3, "raksthithaaa_27"],
-  [1, 9, "annm_riya_"],
-  [9, 1, "annm_riya_"],
-  [7, 8, "abiithaa_"],
   [3, 10, "_.chxndrika.03"],
+  [12, 12, "kira_08_12"],
+];
+
+// Old dates that were removed from the sheet. They must not resolve.
+const REMOVED = [
+  [17, 10],
+  [21, 5],
+  [5, 3],
+  [3, 5],
+  [15, 5],
+  [29, 2],
+  [27, 3],
+  [13, 7],
+  [6, 5],
+  [5, 6],
+  [23, 7],
+  [19, 3],
+  [1, 9],
+  [9, 1],
+  [7, 8],
 ];
 
 let passed = 0;
@@ -46,8 +51,8 @@ function test(name, fn) {
   }
 }
 
-test("data.js contains exactly the 16 rows from the Excel sheet", () => {
-  assert.equal(entries.length, 16);
+test("data.js contains exactly the 2 rows from the Excel sheet", () => {
+  assert.equal(entries.length, 2);
 });
 
 test("every Excel row resolves to its Instagram ID", () => {
@@ -60,16 +65,24 @@ test("every Excel row resolves to its Instagram ID", () => {
   }
 });
 
-test("single-digit days work without a leading zero", () => {
-  const result = lookup(entries, "7", "8");
+test("3 October returns _.chxndrika.03", () => {
+  const result = lookup(entries, "3", "10");
   assert.equal(result.status, "found");
-  assert.equal(result.entry.id, "abiithaa_");
+  assert.equal(result.entry.id, "_.chxndrika.03");
 });
 
-test("29 February is valid (no year involved)", () => {
-  const result = lookup(entries, "29", "2");
+test("12 December returns kira_08_12", () => {
+  const result = lookup(entries, "12", "12");
   assert.equal(result.status, "found");
-  assert.equal(result.entry.id, "jus.annn._");
+  assert.equal(result.entry.id, "kira_08_12");
+});
+
+test("removed old dates return not-found", () => {
+  for (const [day, month] of REMOVED) {
+    const result = lookup(entries, String(day), String(month));
+    assert.equal(result.status, "error", `expected no match for ${day}/${month}`);
+    assert.equal(result.code, "not-found", `${day}/${month} should be not-found`);
+  }
 });
 
 test("the sheet order does not matter and every entry is reachable", () => {
@@ -134,9 +147,9 @@ test("day validation comes before month validation", () => {
 });
 
 test("whitespace around inputs is tolerated", () => {
-  const result = lookup(entries, " 17 ", " 10 ");
+  const result = lookup(entries, " 12 ", " 12 ");
   assert.equal(result.status, "found");
-  assert.equal(result.entry.id, "_iniii._");
+  assert.equal(result.entry.id, "kira_08_12");
 });
 
 test("parsers expose the raw ranges", () => {
@@ -160,4 +173,4 @@ if (failures.length > 0) {
   console.error(`\n${passed} passed, ${failures.length} failed`);
   process.exit(1);
 }
-console.log(`All ${passed} lookup tests passed (16 birthdays checked).`);
+console.log(`All ${passed} lookup tests passed (2 birthdays checked).`);
